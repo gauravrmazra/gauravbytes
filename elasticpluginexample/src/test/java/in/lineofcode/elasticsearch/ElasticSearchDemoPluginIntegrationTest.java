@@ -7,8 +7,9 @@ import java.util.Collections;
 
 import org.elasticsearch.action.admin.cluster.node.info.NodeInfo;
 import org.elasticsearch.action.admin.cluster.node.info.NodesInfoResponse;
+import org.elasticsearch.action.admin.cluster.node.info.PluginsAndModules;
 import org.elasticsearch.plugins.Plugin;
-import org.elasticsearch.plugins.PluginInfo;
+import org.elasticsearch.plugins.PluginDescriptor;
 import org.elasticsearch.test.ESIntegTestCase;
 import org.junit.Test;
 
@@ -25,12 +26,12 @@ public class ElasticSearchDemoPluginIntegrationTest extends ESIntegTestCase {
 
 	@Test
 	public void testPluginIsLoaded() {
-		NodesInfoResponse response = client().admin().cluster().prepareNodesInfo().setPlugins(true).get();
+		NodesInfoResponse response = client().admin().cluster().prepareNodesInfo().addMetric("plugins").get();
 
 		for (NodeInfo nodeInfo : response.getNodes()) {
 			boolean pluginFound = false;
-			for (PluginInfo pluginInfo : nodeInfo.getPlugins().getPluginInfos()) {
-				if (pluginInfo.getName().equals(ElasticSearchDemoPlugin.class.getName())) {
+			for (PluginDescriptor pluginInfo : nodeInfo.getInfo(PluginsAndModules.class).getPluginInfos()) {
+				if (pluginInfo.getClassname().equals(ElasticSearchDemoPlugin.class.getName())) {
 					pluginFound = true;
 					break;
 				}

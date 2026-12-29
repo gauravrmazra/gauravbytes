@@ -4,9 +4,9 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 
 import org.apache.avro.AvroRemoteException;
-import org.apache.avro.ipc.NettyServer;
-import org.apache.avro.ipc.NettyTransceiver;
 import org.apache.avro.ipc.Server;
+import org.apache.avro.ipc.netty.NettyServer;
+import org.apache.avro.ipc.netty.NettyTransceiver;
 import org.apache.avro.ipc.specific.SpecificRequestor;
 import org.apache.avro.ipc.specific.SpecificResponder;
 import org.apache.avro.util.Utf8;
@@ -33,12 +33,12 @@ public class EmailClientServer {
 
 	private static Server server;
 
-	private static void startServer() throws IOException {
+	private static void startServer() throws IOException, InterruptedException {
 		server = new NettyServer(new SpecificResponder(EmailSender.class, new EmailSenderImpl()),
 				new InetSocketAddress(65333));
 	}
 
-	public static void main(String[] args) throws IOException {
+	public static void main(String[] args) throws IOException, InterruptedException, AvroRemoteException {
 		if (args.length != 3) {
 			System.out.println("Usage: <to> <from> <body>");
 			System.exit(1);

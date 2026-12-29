@@ -1,16 +1,17 @@
 package in.lineofcode.elasticsearch.rest;
 
 import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
 
 import org.elasticsearch.client.node.NodeClient;
-import org.elasticsearch.common.settings.Settings;
-import org.elasticsearch.common.xcontent.XContentFactory;
 import org.elasticsearch.rest.BaseRestHandler;
 import org.elasticsearch.rest.BytesRestResponse;
-import org.elasticsearch.rest.RestController;
+import org.elasticsearch.rest.RestHandler.Route;
 import org.elasticsearch.rest.RestRequest;
 import org.elasticsearch.rest.RestRequest.Method;
 import org.elasticsearch.rest.RestStatus;
+import org.elasticsearch.xcontent.XContentFactory;
 
 /**
  * 
@@ -19,14 +20,18 @@ import org.elasticsearch.rest.RestStatus;
  */
 public class HelloRestAction extends BaseRestHandler {
 
-	public HelloRestAction(Settings settings, RestController restController) {
-		super(settings);
-		restController.registerHandler(Method.GET, "/_hello", this);
+	public HelloRestAction() {
+		super();
 	}
 
 	@Override
 	public String getName() {
 		return "HelloRestAction";
+	}
+
+	@Override
+	public List<Route> routes() {
+		return Collections.singletonList(new Route(Method.GET, "/_hello"));
 	}
 
 	@Override

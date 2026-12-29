@@ -10,7 +10,7 @@
 		<maven.compiler.target>1.8</maven.compiler.target>
 		<slf4j.version>1.7.5</slf4j.version>
 		<logback.version>1.2.3</logback.version>
-		<json.version>20180130</json.version>
+		<json.version>20261213</json.version>
 	</properties>
 
 	<dependencies>
